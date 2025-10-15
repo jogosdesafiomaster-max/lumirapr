@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="lumira.js">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lumira • Servidor de Jogos & Comunidade</title>
+  <meta name="description" content="Lumira — Comunidade de jogos: Roblox, Minecraft, Blox Fruits e muito mais. Moderação ativa, eventos e planos VIP." />
+  <style>
+
+
+
+[post] = await sql`SELECT * FROM posts WHERE id = ${postId}`;
+    :root{--bg:#0b0b0c;--card:#101113;--accent:#e11b22;--muted:#bdbdbd;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;background:linear-gradient(180deg,#050506 0%, #0b0b0c 100%);color:#eee;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:36px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#b11920);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:20px;box-shadow:0 6px 20px rgba(225,27,34,0.18)}
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);padding:10px 16px;border-radius:10px;color:white;font-weight:600;box-shadow:0 6px 18px rgba(225,27,34,0.18)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;color:var(--muted)}
+
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:24px;margin-top:28px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .hero h1{font-size:34px;margin-bottom:8px}
+    .hero p{color:var(--muted);margin-bottom:18px}
+
+    .join-card{display:flex;flex-direction:column;gap:12px;padding:20px;text-align:center}
+    .invite{font-size:14px;color:var(--muted)}
+    .big-join{display:block;background:linear-gradient(90deg,var(--accent),#ff3b3f);padding:14px;border-radius:12px;color:#fff;font-weight:700}
+    .server-stats{display:flex;gap:10px;justify-content:center;color:var(--muted);font-size:13px}
+
+    section{margin-top:20px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{padding:16px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.02)}
+    .feature h3{color:var(--accent);margin-bottom:8px}
+    .small{font-size:14px;color:var(--muted)}
+
+    .owners{display:flex;gap:12px;align-items:center}
+    .owner{background:var(--glass);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:10px;background:#111;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    .roles-list{display:flex;flex-direction:column;gap:10px}
+    .role{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .role .name{font-weight:700}
+    .role .desc{color:var(--muted);font-size:13px}
+
+    footer{margin-top:36px;padding:18px;border-radius:12px;text-align:center;color:var(--muted);font-size:14px}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(1,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">L</div>
+        <div>
+          <div style="font-weight:700;font-size:18px">Lumira</div>
+          <div style="font-size:13px;color:var(--muted)">Comunidade de jogos & eventos</div>
+        </div>
+      </div>
+      <nav>
+        <a class="ghost" href="#sobre">Sobre</a>
+        <a class="ghost" href="#planos">Planos VIP</a>
+        <a class="btn" href="https://discord.gg/yGMA58Cx7x" target="_blank" rel="noopener noreferrer">Entrar no servidor</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="card">
+        <h1>Bem-vindo à Lumira</h1>
+        <p>Uma comunidade ativa de jogadores — eventos, torneios, trocas, servidores privados, e uma moderação dedicada. Junte-se a nós para jogar Roblox, Minecraft, Blox Fruits, "Roube 1 Brainrot" e muito mais.</p>
+
+        <section id="sobre">
+          <div class="owners card" style="padding:14px">
+            <div class="owner">
+              <div class="avatar">G</div>
+              <div>
+                <div style="font-weight:700">Guilherme</div>
+                <div class="small">Co‑dono • Organizador de eventos</div>
+              </div>
+            </div>
+            <div class="owner">
+              <div class="avatar">V</div>
+              <div>
+                <div style="font-weight:700">Vinicius</div>
+                <div class="small">Co‑dono • Gestão de parcerias</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="grid">
+            <div class="feature">
+              <h3>Moderação ativa</h3>
+              <p class="small">Equipe treinada para manter o servidor seguro e divertido. Regras claras, punições justas e canais para denúncia.</p>
+            </div>
+            <div class="feature">
+              <h3>Comunidade diversificada</h3>
+              <p class="small">Jogadores de vários jogos: Roblox, Minecraft, Blox Fruits, clássicos e mini‑games — sempre tendo alguém pra jogar.</p>
+            </div>
+            <div class="feature">
+              <h3>Eventos & torneios</h3>
+              <p class="small">Torneios semanais, sorteios e eventos exclusivos para membros VIP e colaboradores.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="card join-card">
+        <div style="font-weight:700;font-size:16px">Pronto pra entrar?</div>
+        <div class="invite">Clique no botão para acessar o servidor Lumira no Discord.</div>
+        <a class="big-join" href="https://discord.gg/yGMA58Cx7x" target="_blank" rel="noopener noreferrer">Entrar no servidor • Lumira</a>
+
+        <div class="server-stats">
+          <div>🟢 Comunidade ativa</div>
+          <div>•</div>
+          <div>👮 Moderação confiável</div>
+        </div>
+
+        <div style="margin-top:10px;color:var(--muted);font-size:13px">Link de convite: <br><a href="https://discord.gg/yGMA58Cx7x" target="_blank" rel="noopener noreferrer">https://discord.gg/yGMA58Cx7x</a></div>
+      </aside>
+    </div>
+
+    <section id="planos" class="card" style="margin-top:20px;padding:18px">
+      <h2 style="color:var(--accent);margin-bottom:10px">Planos VIP & Cargos</h2>
+      <p class="small">Oferecemos planos VIP com vantagens claras para quem quer apoiar a comunidade e participar de forma destacada.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        <div class="role card">
+          <div>
+            <div class="name">Colaborador</div>
+            <div class="desc">Pessoas que ajudam ativamente com eventos, criação de conteúdo ou moderação leve.</div>
+          </div>
+          <div style="text-align:right"><div class="desc">Badge & canal exclusivo</div></div>
+        </div>
+
+        <div class="role card">
+          <div>
+            <div class="name">Apoiador</div>
+            <div class="desc">Membros que fazem doações periódicas ou contribuem financeiramente. Recebem privilégios extras.</div>
+          </div>
+          <div style="text-align:right"><div class="desc">Cargos coloridos & sorteios VIP</div></div>
+        </div>
+
+        <div class="role card">
+          <div>
+            <div class="name">Elite Members</div>
+            <div class="desc">Top supporters com acesso a salas privadas, eventos exclusivos e suporte prioritário.</div>
+          </div>
+          <div style="text-align:right"><div class="desc">Salas privadas & perks</div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px" class="small">Observação: os nomes dos planos e benefícios podem ser ajustados conforme a comunidade cresce. Transparência é prioridade — todo valor arrecadado é usado para sorteios, servidores e prêmios.</div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2 style="color:var(--accent);margin-bottom:10px">Como funcionamos</h2>
+      <ul style="list-style:none;display:grid;gap:8px;color:var(--muted);padding-left:10px">
+        <li>• Canais separados por jogo (Roblox, Minecraft, Blox Fruits, Roube 1 Brainrot e outros).</li>
+        <li>• Eventos regulares, matchmaking e competições com premiações.</li>
+        <li>• Sistema de cargos para organizar staff, apoiadores e membros especiais.</li>
+        <li>• Área para criadores (streams, clipes e parcerias).</li>
+      </ul>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2 style="color:var(--accent);margin-bottom:10px">Moderação & Segurança</h2>
+      <p class="small">Nossa equipe de moderação atua 24/7 com regras claras e canais para reportar abusos. Temos políticas contra cheating, hate speech e spam — objetivo: comunidade saudável e divertida.</p>
+    </section>
+
+    <footer class="card">
+      <div style="font-weight:700">Lumira — Comunidade de jogos</div>
+      <div style="margin-top:8px;color:var(--muted)">Donos: Guilherme & Vinicius • Link de convite ativo</div>
+      <div style="margin-top:10px"><a class="btn" href="https://discord.gg/yGMA58Cx7x" target="_blank" rel="noopener noreferrer">Entrar no servidor</a></div>
+      <div style="margin-top:12px;color:var(--muted);font-size:13px">© Lumira • Feito com ❤️ para jogadores</div>
+    </footer>
+  </div>
+</body>
+</html>
